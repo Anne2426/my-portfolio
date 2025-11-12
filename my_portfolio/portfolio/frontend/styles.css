@@ -1,0 +1,189 @@
+/* Modern responsive CSS for Data Analyst Portfolio
+  Updated: softer pastel palette, improved spacing, typography and controls
+  Goal: professional look with friendly, attractive accents
+*/
+/* Import web fonts (Playfair Display for headings, Inter for body, Poppins for brand) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@600;700&display=swap');
+:root{
+  /* Elegant Navy + Lavender theme */
+  --bg:#000000; /* page background: pure black base to ensure true black is visible */
+  --card:#0b2133; /* dark card surface with navy tint */
+  --text:#ffffff; /* pure white for improved legibility */
+  /* Typography tokens */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-brand: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --muted:#bfc9e8; /* soft lavender/grey for secondary text */
+  /* Spacing tokens for vertical rhythm */
+  --space-xs: 0.5rem;   /* 8px */
+  --space-sm: 0.875rem; /* 14px */
+  --space-md: 1.75rem;  /* 28px */
+  --space-lg: 3rem;     /* 48px */
+  --space-xl: 4.5rem;   /* 72px */
+  /* Spacing / typographic size tokens */
+  --lead: clamp(1rem, 2.4vw, 1.125rem); /* larger lead paragraph */
+  --body: clamp(0.95rem, 1.6vw, 1rem);   /* main body text */
+  --small: clamp(0.78rem, 1.1vw, 0.88rem); /* small captions/tags */
+  /* Typographic scale (responsive) */
+  --h1: clamp(2.2rem, 4.5vw, 3.2rem);
+  --h2: clamp(1.6rem, 3.2vw, 2.2rem);
+  --h3: clamp(1.15rem, 2.2vw, 1.3rem);
+  --h4: clamp(0.95rem, 1.6vw, 1rem);
+  --accent:#c9b5ff; /* lavender accent */
+  --accent-2:#7fe3c0; /* teal highlight */
+  --accent-3:#052033; /* deeper navy highlight */
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --shadow: 0 10px 30px rgba(2,6,6,0.6);
+  --max-width:1100px;
+}
+
+[data-theme="dark"]{
+  /* dark mode adjusted to green/teal tones */
+  --bg:#04221a; /* dark teal/green */
+  --card:#082b24; /* dark card */
+  --text:#e6f7ef; /* light text */
+  --muted:#8fb7a9;
+  --accent:#34d399;
+  --glass: rgba(255,255,255,0.03);
+  --shadow: 0 8px 24px rgba(2,6,23,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: var(--font-body);
+  /* deep charcoal layered background for a softer, richer tone */
+  /* keep a subtle sheen but ensure pure black is the visible base */
+  background:
+    radial-gradient(circle at 10% 10%, rgba(201,181,255,0.03), transparent 12%),
+    linear-gradient(180deg, var(--bg) 0%, #071633 12%, var(--bg) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:var(--space-md)}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.site-header{backdrop-filter: blur(6px);background:var(--glass);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(0,0,0,0.04);padding:10px 0}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;margin-left:0;font-family:var(--font-brand);letter-spacing:0.6px}
+.brand::before{content:'';width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(201,181,255,0.10)}
+.nav{display:flex;gap:12px;align-items:center}
+.nav-link{text-decoration:none;color:var(--muted);font-weight:600;font-family:var(--font-body)}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06121a; padding:var(--space-xs) var(--space-sm);border-radius:12px;border:none;cursor:pointer;text-decoration:none;box-shadow:0 10px 36px rgba(121,86,199,0.10);font-weight:700;letter-spacing:0.3px;transition:transform .18s ease, box-shadow .18s ease;font-family:var(--font-brand)}
+.btn.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--accent) 35%, transparent);color:var(--text);padding:var(--space-xs) var(--space-sm)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(16,185,129,0.18), 0 0 30px rgba(16,185,129,0.06)}
+.btn.ghost:hover{box-shadow:0 6px 20px rgba(16,185,129,0.09), inset 0 0 0 1px rgba(16,185,129,0.12)}
+.theme-toggle{background:transparent;border-radius:8px;border:1px solid rgba(0,0,0,0.04);padding:6px 8px;cursor:pointer;font-size:1.05rem}
+
+/* Subtle pulsing emphasis for primary CTAs (apply class .pulse to highlight a button) */
+.btn.pulse{animation:ctaPulse 3.6s ease-in-out infinite;box-shadow:0 24px 60px rgba(16,185,129,0.18), 0 0 40px rgba(16,185,129,0.06)}
+@keyframes ctaPulse{0%{transform:translateY(0) scale(1);box-shadow:0 14px 36px rgba(16,185,129,0.12)}50%{transform:translateY(-2px) scale(1.02);box-shadow:0 30px 70px rgba(16,185,129,0.20)}100%{transform:translateY(0) scale(1);box-shadow:0 14px 36px rgba(16,185,129,0.12)}}
+
+/* Project card hover light-sweep and 3D lift — only on devices that support hover */
+@media (hover: hover){
+  .project-card{transform-style:preserve-3d;will-change:transform,box-shadow}
+  .project-card::after{content:'';position:absolute;left:-120%;top:0;height:100%;width:40%;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.12),rgba(255,255,255,0.02));transform:skewX(-20deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .project-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 36px 80px rgba(3,10,8,0.5)}
+  .project-card:hover::after{transform:translateX(350%) skewX(-20deg)}
+}
+.hero{padding:var(--space-xl) 0 var(--space-lg)}
+.hero .lead{color:var(--muted);max-width:58ch;font-size:var(--lead);line-height:1.5}
+.hero-actions{margin-top:var(--space-sm)}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:var(--space-md);align-items:center}
+/* Ensure hero copy vertically centers next to the hero card */
+.hero-copy{display:flex;flex-direction:column;justify-content:center}
+.hero-copy h1{font-family:var(--font-heading);font-weight:700;font-size:var(--h1);margin:0;line-height:1.02;letter-spacing:-0.6px}
+.hero-copy .accent{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Animated gradient headline for a unique, lively brand */
+.hero-copy h1{background:linear-gradient(90deg,var(--accent),var(--accent-2),color-mix(in srgb,var(--accent) 60%, black 10%));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:headlineShift 8s linear infinite}
+@keyframes headlineShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+/* Global heading styles using typographic scale */
+h1,h2,h3,h4{margin:0;font-family:var(--font-heading);color:var(--text);line-height:1.15}
+h1{font-size:var(--h1);font-weight:700;margin-bottom:var(--space-md)}
+h2{font-size:var(--h2);font-weight:700;margin-bottom:var(--space-sm)}
+h3{font-size:var(--h3);font-weight:600;margin-bottom:var(--space-sm)}
+h4{font-size:var(--h4);font-weight:600;margin-bottom:var(--space-xs)}
+/* Make hero card slightly lighter and ensure card text is white for readability */
+/* Hero card: add a subtle internal overlay so copy is always readable on dark gradients */
+.hero-card{background:linear-gradient(180deg,#071a2c 0%, #0b2838 100%);padding:var(--space-sm);border-radius:18px;box-shadow:0 22px 56px rgba(4,8,20,0.48);display:flex;gap:12px;align-items:center;color:var(--text);position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(rgba(0,0,0,0.36), rgba(0,0,0,0.18));pointer-events:none;mix-blend-mode:normal}
+/* soft inner glow for the card to read as a 'lit' surface on black background */
+.hero-card::after{content:'';position:absolute;inset:0;border-radius:18px;pointer-events:none;box-shadow:inset 0 20px 60px rgba(16,185,129,0.03)}
+.avatar{width:88px;height:88px;border-radius:18px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;color:var(--card);font-weight:800;font-size:1.3rem}
+.card-body h3{margin:0 0 var(--space-xs) 0;color:var(--text);text-align:left;font-family:var(--font-heading);font-weight:600}
+.socials{display:flex;gap:10px;margin-top:var(--space-xs)}
+.socials a{font-size:var(--body);color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px}
+
+.section{padding:var(--space-md) 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm)}
+.filters{display:flex;gap:10px;align-items:center}
+/* Improved filter button contrast and active styling */
+.filter-btn{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:var(--space-xs) var(--space-sm);
+  border-radius:999px;
+  cursor:pointer;
+  color:rgba(255,255,255,0.88); /* high-contrast inactive label */
+  font-weight:700;
+  font-size:0.95rem;
+  transition:all .16s ease;
+  backdrop-filter: blur(6px);
+}
+.filter-btn:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 36%, transparent);transform:translateY(-2px)}
+.filter-btn:focus{outline:3px solid color-mix(in srgb,var(--accent) 28%, transparent);outline-offset:4px}
+.filter-btn.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06121a;box-shadow:0 10px 30px rgba(121,86,199,0.14);transform:translateY(-2px)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm);margin-top:var(--space-sm)}
+.project-card{background:linear-gradient(180deg,#03110d 0%, #082b24 100%);padding:0;border-radius:14px;box-shadow:0 18px 36px rgba(3,10,8,0.32);display:flex;flex-direction:column;gap:0;cursor:pointer;overflow:hidden;transition:transform .28s cubic-bezier(.16,.8,.3,1), box-shadow .22s ease;position:relative}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(3,10,8,0.42)}
+/* decorative gradient stripe on the left to give cards an identity */
+.project-card::before{content:'';position:absolute;left:0;top:0;height:100%;width:8px;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-top-left-radius:14px;border-bottom-left-radius:14px}
+.thumbnail{height:160px;background-size:cover;background-position:center}
+.project-card .project-body{padding:var(--space-sm);display:flex;flex-direction:column;gap:var(--space-xs)}
+.project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:var(--small);align-items:center}
+.project-tags{display:flex;gap:var(--space-xs);flex-wrap:wrap}
+.tag{background:rgba(255,255,255,0.03);padding:var(--space-xs) var(--space-sm);border-radius:999px;font-size:var(--small);color:color-mix(in srgb,var(--card) 88%, var(--muted) 12%);font-weight:600}
+
+/* Base paragraph sizing */
+p{font-size:var(--body);line-height:1.6;color:var(--text);margin:0 0 var(--space-md) 0}
+
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm);list-style:none;padding:0;margin:0;align-items:start}
+.skills-grid li{background:linear-gradient(180deg,#06121a,#071428);padding:var(--space-sm);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,0.6);font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:flex-start;padding-left:var(--space-md)}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(2,6,23,0.45), rgba(2,6,23,0.45));padding:var(--space-md)}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:linear-gradient(180deg,#051426,#0b2f3a);max-width:900px;width:100%;padding:var(--space-sm);border-radius:14px;box-shadow:0 18px 40px rgba(3,10,8,0.36);position:relative;color:var(--text)}
+.modal-close{position:absolute;top:12px;right:12px;background:transparent;border:none;font-size:1.1rem;cursor:pointer}
+
+/* Contact form */
+.contact-form{display:grid;gap:var(--space-xs);max-width:640px}
+.contact-form input,.contact-form textarea{padding:var(--space-xs);border-radius:12px;border:1px solid rgba(15,23,36,0.06);background:transparent;color:var(--text)}
+.contact-form input:focus,.contact-form textarea:focus{box-shadow:0 8px 22px rgba(22,163,74,0.08);border-color:color-mix(in srgb,var(--accent) 70%, transparent)}
+.form-actions{display:flex;align-items:center;gap:var(--space-xs)}
+.form-note{color:var(--muted);font-size:.85rem}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(12px);transition:all .7s cubic-bezier(.16,.8,.3,1)}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* decorative floating blob on the right of hero for personality */
+.hero::before{content:'';position:absolute;right:-6vw;top:6vh;width:520px;height:520px;background:radial-gradient(circle at 30% 30%, rgba(201,181,255,0.12), rgba(127,227,192,0.05) 35%, transparent 50%);filter:blur(44px);transform:translateZ(0);opacity:0.85;pointer-events:none;z-index:0}
+.hero{position:relative;z-index:1}
+/* make sure hero content sits above blob */
+.hero .container{position:relative;z-index:2}
+
+/* Accessibility focus */
+:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%, transparent);outline-offset:3px}
+
+/* Responsive */
+@media (max-width:980px){.projects-grid{grid-template-columns:repeat(2,1fr)}.skills-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}.hero-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.projects-grid{grid-template-columns:1fr}.header-inner{padding:var(--space-sm)}.container{padding:var(--space-sm)}.hero-grid{grid-template-columns:1fr}.hero-card{order:-1}}
+
+/* Print-friendly */
+@media print{body{background:white;color:black}nav, .theme-toggle, .btn{display:none} .container{padding:0} .project-card{box-shadow:none}}

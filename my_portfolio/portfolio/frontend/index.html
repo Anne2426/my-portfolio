@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Data Analyst portfolio — interactive, accessible, responsive template with project filtering, theme toggle and modal details.">
+  <title>Data Analyst Portfolio — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Cache-bust the stylesheet after theme edits to ensure browser loads the latest CSS -->
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Your Name</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="resume.pdf" class="btn" download>Resume</a>
+        <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Hi, I'm <span class="accent">Your Name</span><br><small class="muted">Data Analyst</small></h1>
+          <p class="lead">I turn raw data into clear insights — dashboards, reproducible analyses, and data products that drive decisions.</p>
+          <p class="hero-actions">
+            <a class="btn" href="#projects">View Projects</a>
+            <button class="btn ghost" id="copyEmail">Copy Email</button>
+          </p>
+          <ul class="hero-stats" role="list">
+            <li><strong>5+</strong><span>Years experience</span></li>
+            <li><strong>30+</strong><span>Projects</span></li>
+            <li><strong>SQL • Python</strong><span>Primary tools</span></li>
+          </ul>
+        </div>
+        <aside class="hero-card">
+          <div class="avatar" aria-hidden="true">YN</div>
+          <div class="card-body">
+            <h3>Your Name</h3>
+            <p class="muted">Data Analyst — storytelling with data, experimentation, and pipelines.</p>
+            <div class="socials">
+              <a href="#" aria-label="Github">GitHub</a>
+              <a href="#" aria-label="LinkedIn">LinkedIn</a>
+              <a href="#" aria-label="Twitter">Twitter</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="container section">
+      <h2>Skills</h2>
+      <ul class="skills-grid" aria-label="Skills list">
+        <li>SQL (Postgres, BigQuery)</li>
+        <li>Python (Pandas, NumPy)</li>
+        <li>Visualization (Tableau, Power BI, D3)</li>
+        <li>Statistics & A/B Testing</li>
+        <li>Data Modeling & ETL</li>
+        <li>Cloud (GCP / AWS)</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="container section">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="filters" role="toolbar" aria-label="Project filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="sql">SQL</button>
+          <button class="filter-btn" data-filter="viz">Viz</button>
+          <button class="filter-btn" data-filter="python">Python</button>
+          <button class="filter-btn" data-filter="ml">ML</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project cards will be populated by JS or you can copy static cards here -->
+      </div>
+    </section>
+
+    <!-- Modal template for project details -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-content" role="document">
+        <button class="modal-close" id="modalClose" aria-label="Close project details">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" required minlength="2">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Send</button>
+          <small class="form-note">This form uses client-side validation. Integrate your backend endpoint to send messages.</small>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Your Name — Data Analyst. Built with ❤️ for data.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
